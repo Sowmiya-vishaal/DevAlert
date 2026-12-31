@@ -1,8 +1,13 @@
 
 const express = require("express");
 const router = express.Router();
+const mongoose = require("mongoose");
 
 const Incident = require("../models/Incident");
+
+const isValidObjectId = (id) =>
+    mongoose.Types.ObjectId.isValid(id) &&
+    /^[0-9a-fA-F]{24}$/.test(id);
 
 // POST API - Create an incident
 router.post("/", async (req, res) => {
@@ -67,6 +72,13 @@ router.get("/", async (req, res) => {
  // PUT API - Update incident
 router.put("/:id", async (req, res) => {
     try {
+        if (!isValidObjectId(req.params.id)) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid incident ID"
+            });
+        }
+
         const updatedIncident = await Incident.findByIdAndUpdate(
             req.params.id,
             req.body,
@@ -98,6 +110,13 @@ router.put("/:id", async (req, res) => {
 // DELETE API - Delete an incident
 router.delete("/:id", async (req, res) => {
     try {
+        if (!isValidObjectId(req.params.id)) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid incident ID"
+            });
+        }
+
         const deletedIncident = await Incident.findByIdAndDelete(
             req.params.id
         );
