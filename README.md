@@ -1,175 +1,170 @@
-
 # DevAlert – Smart Incident & Alert Management System
 
 ## 1. Project Overview
 
-DevAlert is a MERN stack web application designed to help software teams report, track, update and manage technical incidents in their applications.
+DevAlert is a web-based incident management application designed to help software teams report, track, and manage technical issues in their applications.
 
-It provides a simple interface to create incidents, assign priorities, track their status and delete resolved or unnecessary incidents.
+Users can create incidents, view reported issues, update their status, and delete incidents.
 
 ## 2. Features
 
 - Create new incidents.
 - View all reported incidents.
-- Set incident priority (Low, Medium, High, Critical).
-- Update incident status (Open, In Progress, Resolved).
+- Set incident priority: Low, Medium, High, Critical.
+- Update incident status: Open, In Progress, Resolved.
 - Delete incidents.
-- Store incident details in MongoDB.
-- Connect React frontend with Express REST APIs.
+- MongoDB database integration.
+- REST API-based communication.
 - Basic input validation and error handling.
 
 ## 3. Technologies Used
 
 | Technology | Purpose |
 |---|---|
-| React.js | Frontend development |
-| Node.js | Backend runtime |
-| Express.js | REST API development |
-| MongoDB | Database |
+| React.js | Frontend |
+| Node.js | JavaScript runtime |
+| Express.js | Backend API |
+| MongoDB Atlas | Database |
 | Mongoose | MongoDB object modelling |
-| JavaScript | Application programming |
-| Postman | API testing |
-| Git & GitHub | Version control |
+| JavaScript | Application development |
+| Git and GitHub | Version control |
 
-## 4. Project Architecture
+## 4. Project Structure
 
 ```text
-DEVAlert/
-│
+DevAlert/
 ├── backend/
 │   ├── models/
 │   │   └── Incident.js
 │   ├── routes/
-│   │   └── incidentRoutes.js
-│   ├── .env
-│   ├── .gitignore
+│   │   └── IncidentRoutes.js
+│   ├── server.js
 │   ├── package.json
-│   └── server.js
-│
+│   └── .env
 ├── frontend/
 │   ├── src/
 │   │   ├── App.jsx
 │   │   └── main.jsx
 │   ├── package.json
 │   └── index.html
-│
 ├── .gitignore
 └── README.md
 ```
 
 ## 5. API Endpoints
 
-Base URL: `http://localhost:5000/api/incidents`
-
 | Method | Endpoint | Description |
 |---|---|---|
-| POST | /api/incidents | Create an incident |
-| GET | /api/incidents | Retrieve all incidents |
-| PUT | /api/incidents/:id | Update an incident |
-| DELETE | /api/incidents/:id | Delete an incident |
+| POST | `/api/incidents` | Create an incident |
+| GET | `/api/incidents` | Retrieve all incidents |
+| PUT | `/api/incidents/:id` | Update an incident |
+| DELETE | `/api/incidents/:id` | Delete an incident |
 
 ## 6. Installation and Setup
 
 ### Prerequisites
 
-- Node.js and npm
+- Node.js
+- npm
 - MongoDB Atlas account
-- VS Code
-- Postman
+- Git
 
 ### Backend Setup
 
-1. Open the backend folder.
-2. Install dependencies:
-
 ```bash
+cd backend
 npm install
 ```
 
-3. Create a `.env` file inside the backend folder:
+Create a `.env` file:
 
 ```env
 MONGO_URI=your_mongodb_connection_string
 PORT=5000
 ```
 
-4. Start the backend:
+Start the backend:
 
 ```bash
 npm run dev
 ```
-
-Backend runs at:
-
-`http://localhost:5000`
 
 ### Frontend Setup
 
-1. Open another terminal.
-2. Navigate to the frontend folder:
+Open another terminal:
 
 ```bash
 cd frontend
-```
-
-3. Install dependencies:
-
-```bash
 npm install
-```
-
-4. Start the React application:
-
-```bash
 npm run dev
 ```
 
-Frontend runs at:
-
-`http://localhost:5173`
+Open `http://localhost:5173/` in your browser.
 
 ## 7. Testing
 
 The following operations were tested:
 
-- Creating an incident using Postman.
-- Retrieving incidents using GET API.
-- Updating incident status and priority using PUT API.
-- Deleting incidents using DELETE API.
-- Creating incidents through the React frontend.
-- Updating incident status through the React frontend.
-- Deleting incidents through the React frontend.
-- Verifying stored incident data in MongoDB Atlas.
+- Creating incidents.
+- Retrieving incidents.
+- Updating incident status.
+- Deleting incidents.
+- Handling invalid MongoDB IDs with HTTP 400.
+- Handling valid but nonexistent IDs with HTTP 404.
 
-## 8. AI-Assisted Development – CodeZero
+API testing was performed using Postman.
 
-CodeZero was used as an AI development tool during this project.
+## 8. AI-Assisted Development Using CodeZero
 
-### Development Activities
+CodeZero was used as an AI development assistant during the development and review of DevAlert.
 
-Document 3–5 actual activities here. For each activity, mention:
+### Activity 1: Project Architecture Review
 
-1. Task performed using CodeZero.
-2. How CodeZero helped.
-3. What I independently checked or tested.
-4. Final result.
+- **Task:** Reviewed the MERN project architecture.
+- **AI Assistance:** Explained frontend-backend communication, MongoDB integration, and CRUD flow.
+- **Independent Verification:** Compared the explanation with the actual project files.
+- **Outcome:** Identified architecture and reliability improvements.
 
-Only include activities that were actually performed using CodeZero.
+### Activity 2: Backend Code Review
 
-## 9. Known Limitations
+- **Task:** Reviewed the Mongoose schema and Express CRUD routes.
+- **AI Assistance:** Identified validation, error-handling, and security improvements.
+- **Independent Verification:** Checked the suggestions against the backend implementation.
+- **Outcome:** Identified missing ObjectId validation and other backend improvements.
 
-- User authentication is not implemented.
-- Email and real-time notifications are not implemented.
-- The application currently provides basic incident management features.
+### Activity 3: Frontend Code Review
+
+- **Task:** Reviewed React components, hooks, API calls, and form validation.
+- **AI Assistance:** Identified loading-state, error-handling, and API communication improvements.
+- **Independent Verification:** Compared the findings with the existing React application.
+- **Outcome:** Identified frontend reliability improvements.
+
+### Activity 4: ObjectId Validation Implementation
+
+- **Task:** Improved invalid MongoDB ID handling in PUT and DELETE APIs.
+- **AI Assistance:** CodeZero added a shared ObjectId validation helper and applied it to both routes.
+- **Independent Verification:** Tested malformed IDs and valid-format nonexistent IDs using Postman.
+- **Outcome:** Malformed IDs return HTTP 400, while valid IDs without matching incidents return HTTP 404. The changes were committed and pushed to GitHub.
+
+## 9. Current Limitations
+
+- No user authentication or authorization.
+- No pagination or advanced filtering.
+- Basic frontend interface.
+- No automated testing suite.
 
 ## 10. Future Enhancements
 
-- User login and authentication.
-- Search and filter incidents.
-- Dashboard statistics.
-- Real-time incident notifications.
-- Incident assignment to team members.
+- User authentication and role-based access.
+- Email notifications for critical incidents.
+- Dashboard with incident statistics.
+- Advanced search and filtering.
+- Automated testing.
 
-## 11. Conclusion
+## 11. GitHub Repository
 
-DevAlert demonstrates the development of a full-stack incident management application using MongoDB, Express.js, React.js and Node.js. It provides basic CRUD functionality and demonstrates frontend, backend and database integration.
+[DevAlert – GitHub](https://github.com/Sowmiya-vishaal/DevAlert)
+
+## 12. Conclusion
+
+DevAlert demonstrates a basic MERN-stack incident management application with CRUD functionality, MongoDB integration, REST APIs, and AI-assisted development using CodeZero.
